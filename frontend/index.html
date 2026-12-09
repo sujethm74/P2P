@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2PChat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loginScreen" class="screen">
+        <div class="auth-container">
+            <h1>P2PChat</h1>
+            <h2>Welcome back</h2>
+            <p>Login to continue chatting</p>
+            <form id="loginForm">
+                <input type="tel" id="loginPhone" placeholder="Phone number" maxlength="10" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account<a href="#" id="showRegister">Register</a></p>
+            <p id="loginMessage" class="message"></p>
+        </div>
+    </div>
+    <div id="registerScreen" class="screen hidden">
+        <div class="auth-container">
+            <h1>P2PChat</h1>
+            <h2>Create account</h2>
+            <p>Join and start chatting</p>
+            <form id="registerForm">
+                <input type="tel" id="registerPhone" placeholder="Phone number" maxlength="10" required>
+                <input type="password" id="registerPassword" placeholder="Create password" required>
+                <button type="submit">Register</button>
+            </form>
+            <p>Already have an account<a href="#" id="showLogin">Login</a></p>
+            <p id="registerMessage" class="message"></p>
+        </div>
+    </div>
+    <div id="chatScreen" class="screen hidden">
+        <header>
+            <h2>P2PChat</h2>
+            <button id="logoutButton">Logout</button>
+        </header>
+        <main class="chat-container">
+        <aside class="users-panel">
+            <h3>Chats</h3>
+            <p id="currentUser"></p>
+            <div class="search-container">
+            <input type="tel" id="searchPhone" placeholder="Search by phone number" maxlength="10">
+           <button type="button" id="searchButton">Search</button>
+            </div>
+                <div id="searchResults">
+                    <p>No search results</p>
+                </div>
+                <h3>Recent Chats</h3>
+                <div id="conversationList">
+                    <p>No conversations yet.</p>
+                </div>
+            </aside>
+            <section class="conversation-panel">
+                <div id="chatHeader">
+                    Select a user to start chatting
+                </div>
+                <div id="messages">
+                    <p>Welcome to P2PChat!</p>
+                </div>
+                <form id="messageForm">
+                    <input type="text" id="messageInput" placeholder="Type a message">
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
